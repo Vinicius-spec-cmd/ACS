@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Jogo da Reação</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      background-color: gray;
+      transition: background-color 0.3s;
+    }
+    h1 {
+      margin-top: 20px;
+    }
+    #placar {
+      margin: 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+    button {
+      font-size: 20px;
+      padding: 15px 30px;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    #jogador1 { background-color: dodgerblue; color: white; }
+    #jogador2 { background-color: crimson; color: white; }
+  </style>
+</head>
+<body>
+  <h1>Quem clica mais rápido?</h1>
+  <p>Espere a tela ficar verde e clique no seu botão!</p>
+  
+  <div id="placar">Jogador 1: 0 | Jogador 2: 0</div>
+
+  <button id="jogador1">Jogador 1</button>
+  <button id="jogador2">Jogador 2</button>
+
+  <script>
+    let podeClicar = false;
+    let placar = { jogador1: 0, jogador2: 0 };
+
+    function atualizarPlacar() {
+      document.getElementById("placar").textContent =`Jogador 1: ${placar.jogador1} | Jogador 2: ${placar.jogador2}`;
+    }
+
+    function iniciarRodada() {
+      document.body.style.backgroundColor = "gray";
+      podeClicar = false;
+
+      const tempo = Math.random() * 3000 + 2000; // entre 2 e 5 segundos
+      setTimeout(() => {
+        document.body.style.backgroundColor = "green";
+        podeClicar = true;
+      }, tempo);
+    }
+
+    function clicar(jogador) {
+      if (podeClicar) {
+        placar[jogador]++;
+        atualizarPlacar();
+        alert(`${jogador.toUpperCase()} venceu esta rodada!`);
+        iniciarRodada();
+      }
+    }
+
+    document.getElementById("jogador1").addEventListener("click", () => clicar("jogador1"));
+    document.getElementById("jogador2").addEventListener("click", () => clicar("jogador2"));
+
+    // Inicia a primeira rodada
+    iniciarRodada();
+  </script>
+</body>
+</html>
